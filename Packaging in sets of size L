@@ -1,0 +1,35 @@
+/******************************************************************************
+
+Packaging in sets of size L
+
+*******************************************************************************/
+import java.util.*;
+public class Main
+{
+ public static int maxCount(String s, int l){
+  int n=s.length();
+  int maxi = 0;
+  
+  for (int i=0; i<n ; i+=l){
+   int count = 0;
+   for(int j=i; j<i+l && j<n; j++){
+    if(s.charAt(j) == 'a'){
+     count++;
+    }
+   }
+   maxi = Math.max(maxi,count);
+  } 
+  return maxi;
+ }
+ 
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int L = sc.nextInt();
+		sc.nextLine();
+		String s = sc.nextLine();
+		
+		int ans = maxCount(s,L);
+		
+		System.out.println(ans);
+	}
+}
